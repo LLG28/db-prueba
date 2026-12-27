@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: clean_ventas
+    description: >
+      Capa de limpieza sobre la fuente cruda de ventas. Carga incremental:
+      en cada corrida solo procesa las filas nuevas de raw_ventas (según
+      fecha_carga), haciendo merge por id. Renombra columnas a nombres
+      de negocio.
+    columns:
+      - name: id
+        description: Identificador único de la venta.
+        data_tests:
+          - unique
+          - not_null
+      - name: producto
+        description: Nombre del producto vendido.
+      - name: categoria_id
+        description: Clave foránea hacia la dimensión de categorías.
+      - name: precio_unitario
+        description: Precio de una unidad del producto (renombrado desde "precio").
+      - name: cantidad
+        description: Cantidad de unidades vendidas en esa transacción.
+      - name: fecha_venta
+        description: Fecha en la que ocurrió la venta.
+      - name: fecha_carga
+        description: >
+          Marca de tiempo de cuándo el sistema externo insertó esta fila
+          en raw_ventas. Es la columna usada como watermark incremental.

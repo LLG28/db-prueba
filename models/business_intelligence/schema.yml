@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: bi_ventas_por_categoria
+    description: >
+      Agregado final para consumo de negocio: total vendido y unidades
+      vendidas por categoría. Es el único lugar del proyecto donde se
+      juntan hechos (fct_ventas) con dimensiones (dim_categorias).
+    columns:
+      - name: categoria_nombre
+        description: Nombre de la categoría.
+        data_tests:
+          - unique
+      - name: total_vendido
+        description: Suma de monto_total de todas las ventas de esa categoría.
+      - name: unidades_vendidas
+        description: Suma de unidades vendidas de esa categoría.

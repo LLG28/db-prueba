@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_categorias
+    description: >
+      Dimensión de categorías de producto. Atributos descriptivos,
+      sin medidas numéricas de negocio.
+    columns:
+      - name: categoria_id
+        description: Identificador único de la categoría.
+        data_tests:
+          - unique
+          - not_null
+      - name: categoria_nombre
+        description: Nombre descriptivo de la categoría.
+        data_tests:
+          - not_null
+
+  - name: fct_ventas
+    description: >
+      Tabla de hechos de ventas. Una fila por transacción de venta,
+      con medidas numéricas y claves foráneas hacia las dimensiones.
+      No contiene atributos descriptivos (esos viven en dim_categorias).
+    columns:
+      - name: id
+        description: Identificador único de la venta.
+        data_tests:
+          - unique
+          - not_null
+      - name: categoria_id
+        description: Clave foránea hacia dim_categorias.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_categorias')
+                field: categoria_id
+      - name: precio_unitario
+        description: Precio de una unidad del producto.
+      - name: cantidad
+        description: Cantidad de unidades vendidas.
+      - name: monto_total
+        description: precio_unitario * cantidad.
+      - name: fecha_venta
+        description: Fecha en la que ocurrió la venta.

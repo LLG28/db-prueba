@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: categorias
+    description: >
+      Datos de referencia estáticos: catálogo de categorías de producto.
+      Se carga con dbt seed, no cambia con frecuencia.
+    columns:
+      - name: categoria_id
+        description: Identificador único de la categoría.
+        data_tests:
+          - unique
+          - not_null
+      - name: categoria_nombre
+        description: Nombre de la categoría.

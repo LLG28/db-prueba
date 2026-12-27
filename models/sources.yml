@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: >
+      Datos crudos insertados por un sistema externo simulado
+      (scripts/simular_sistema_externo.py), fuera del control de dbt.
+    tables:
+      - name: raw_ventas
+        description: Ventas tal cual llegan del sistema externo, sin transformar.
+        columns:
+          - name: id
+            description: Identificador de la venta.
+          - name: fecha_carga
+            description: Marca de tiempo de cuándo llegó la fila (watermark).

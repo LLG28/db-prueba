@@ -1,0 +1,17 @@
+version: 2
+
+exposures:
+  - name: dashboard_ventas
+    label: "Dashboard de Ventas por Categoria"
+    type: dashboard
+    maturity: high
+    url: https://ejemplo-looker.com/dashboards/ventas
+    description: >
+      Dashboard ficticio usado para practicar el concepto de exposures.
+      Simula un reporte que el equipo comercial revisaría cada semana
+      para ver el total vendido y las unidades vendidas por categoria.
+    depends_on:
+      - ref('bi_ventas_por_categoria')
+    owner:
+      name: Equipo Comercial
+      email: comercial@ejemplo.com
