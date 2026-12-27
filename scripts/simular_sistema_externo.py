@@ -6,14 +6,16 @@ dbt nunca ejecuta este script. Se corre a mano, aparte, cada vez que
 querramos simular que "llegaron ventas nuevas" a la fuente.
 
 Uso:
-    python3 scripts/simular_sistema_externo.py
+    python3 scripts/simular_sistema_externo.py              # usa dev.duckdb
+    python3 scripts/simular_sistema_externo.py prod.duckdb   # usa el archivo indicado
 """
 
 import duckdb
 import random
+import sys
 from datetime import datetime
 
-DB_PATH = "dev.duckdb"
+DB_PATH = sys.argv[1] if len(sys.argv) > 1 else "dev.duckdb"
 RAW_SCHEMA = "raw"
 RAW_TABLE = "raw_ventas"
 
