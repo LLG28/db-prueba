@@ -1,0 +1,43 @@
+name: CD - dbt deploy a prod
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  dbt-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dbt
+        run: pip install dbt-duckdb
+
+      - name: Configurar profiles.yml (target prod, efimero en el runner)
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml << 'EOF'
+          mi_proyecto:
+            outputs:
+              prod:
+                type: duckdb
+                path: prod.duckdb
+                threads: 4
+            target: prod
+          EOF
+
+      - name: Simular llegada de datos crudos (raw_ventas)
+        run: python3 scripts/simular_sistema_externo.py
+
+      - name: dbt seed (prod)
+        run: dbt seed --target prod
+
+      - name: dbt build (prod)
+        run: dbt build --target prod

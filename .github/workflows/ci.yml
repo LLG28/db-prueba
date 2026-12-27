@@ -1,0 +1,43 @@
+name: CI - dbt build
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dbt
+        run: pip install dbt-duckdb
+
+      - name: Configurar profiles.yml (target dev, efimero en el runner)
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml << 'EOF'
+          mi_proyecto:
+            outputs:
+              dev:
+                type: duckdb
+                path: dev.duckdb
+                threads: 1
+            target: dev
+          EOF
+
+      - name: Simular llegada de datos crudos (raw_ventas)
+        run: python3 scripts/simular_sistema_externo.py
+
+      - name: dbt seed
+        run: dbt seed
+
+      - name: dbt build (run + test)
+        run: dbt build
